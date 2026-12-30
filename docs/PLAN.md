@@ -37,13 +37,13 @@ Out of scope: deployment, PDF work.
 
 ### S2 Staging on Railway
 Outcome: the skeleton opens at a private staging address in an EU region.
-Scope: Railway configuration, `docs/STAGING.md`. The owner creates the GitHub repository and Railway project, enters credentials and deploys.
+Scope: Railway configuration, `docs/STAGING.md`. The GitHub repository exists and is public. The owner creates the Railway project, enters credentials and deploys.
 Tests: `/healthz`, headers and HTTPS redirect at the staging address.
 Done when: those checks pass against staging.
 Out of scope: production, custom domain.
 
 ### S3 Sample CG1 export
-Outcome: a "see a sample" button downloads a CG1 filled with the Appendix D figures and a fake filer.
+Outcome: a "see a sample" button downloads a CG1 filled with the TEST_VECTORS.md figures and a fake filer.
 Scope: `web/src/cg1/`, blank form and layout under `web/public/cg1/2025/`, `.gitignore` exception for the blank.
 Tests: expected digits at expected box centres, including late filing (28(e) 708, 28(f) 35, payable 35); page 6 boxes (d) and (e) blank; number too wide; unsupported character; Irish accents print; the blank has no personal data.
 Done when: `npm run check` passes and the owner has looked at the sample.
@@ -52,21 +52,21 @@ Out of scope: user input, preview.
 ### S4 Read a Revolut statement
 Outcome: upload a PDF and see its sales, dividends box and total badge.
 Scope: `web/src/statement/`, upload screen, typed euro values for incomplete rows.
-Tests: every line shape in Appendix A and D; mismatch; missing euro line blocks; duplicate file; the same sale in two files blocks until resolved; repeats inside one file kept; wrong or encrypted PDF; several files; closing the page warns once a file is loaded; the pdf.js worker is loaded when the calculator opens; keyboard-only upload.
+Tests: every line shape listed in Appendices A and D of the original spec, with made-up amounts; mismatch; missing euro line blocks; duplicate file; the same sale in two files blocks until resolved; repeats inside one file kept; wrong or encrypted PDF; several files; closing the page warns once a file is loaded; the pdf.js worker is loaded when the calculator opens; keyboard-only upload.
 Done when: `npm run check` passes and the owner confirms that a real statement, opened locally, matches its total.
 Out of scope: tax.
 
 ### S5 2025 tax for one person
 Outcome: uploaded sales give gains, losses, exemption, tax and the notice.
 Scope: `calculateYear`, bands for 2025, results screen.
-Tests: Appendix D taxpayer; a net loss year; a gain under €1,270; December sales; sales from other years left out and counted.
+Tests: TEST_VECTORS.md taxpayer; a net loss year; a gain under €1,270; December sales; sales from other years left out and counted.
 Done when: `npm run check` passes.
 Out of scope: spouse, prior losses.
 
 ### S6 Spouse and prior losses
 Outcome: a second person and brought-forward losses, with household totals.
 Scope: person switch, prior-loss inputs, lines 17 and 21 to 23.
-Tests: Appendix D spouse and household; losses never cross persons; prior losses used before the exemption, part used, and none used.
+Tests: TEST_VECTORS.md spouse and household; losses never cross persons; prior losses used before the exemption, part used, and none used.
 Done when: `npm run check` passes.
 Out of scope: payments.
 
@@ -80,7 +80,7 @@ Out of scope: Local Property Tax surcharge.
 ### S8 Export your own CG1
 Outcome: enter name, address, Eircode and PPSN, then download the form with your figures.
 Scope: details form, PPSN check, link results to `planOverlay`.
-Tests: Appendix D household; valid and invalid PPSN; details never appear in a request, URL, storage or error message; export still works when the server stops after the calculator has opened; a failed load can be retried.
+Tests: TEST_VECTORS.md household; valid and invalid PPSN; details never appear in a request, URL, storage or error message; export still works when the server stops after the calculator has opened; a failed load can be retried.
 Done when: `npm run check` passes.
 Out of scope: preview.
 

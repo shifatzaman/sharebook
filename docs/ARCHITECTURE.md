@@ -67,7 +67,7 @@ Expected problems (bad row, sale without shares, text the font lacks) are return
 
 ## Test strategy
 
-- Engine: unit tests with the Appendix D vectors and Revenue's published examples; property tests (fast-check) for Q7.
+- Engine: unit tests with the docs/TEST_VECTORS.md figures and Revenue's published examples; property tests (fast-check) for Q7.
 - Statement: synthetic text lines for each shape in Appendix A, plus a synthetic PDF. Real statements are checked by the owner by hand, locally.
 - CG1: fill the blank, extract text by position, compare with the box centres.
 - End to end (Playwright): run against the built app on the real `server/`. One test records every request and fails on anything but same-origin GETs for known static paths (Q1). A shared fixture, set up in S1, applies this, an axe check and a 400px layout check to every end-to-end test. Chrome runs in `npm run check`; CI also runs Firefox and WebKit from S1 on.
