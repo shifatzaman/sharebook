@@ -8,3 +8,12 @@ old_docs/
 
 # Never commit real statements or returns. Allow the blank form explicitly when it is added.
 *.pdf
+
+# Project-local Node 24
+.tools/
+
+# Playwright output
+test-results/
+
+# Owner's own figures
+*.local.test.ts

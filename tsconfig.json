@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": [
+    "*.config.ts",
+    "web/vite.config.ts",
+    "web/e2e",
+    "scripts",
+    "engine/src/**/*.test.ts",
+    "web/src/**/*.test.ts",
+    "server/src/**/*.test.ts"
+  ]
+}

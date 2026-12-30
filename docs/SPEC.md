@@ -1,6 +1,6 @@
 # ShareBook: Irish CGT calculator (release 1)
 
-Imported from [old_docs/SPEC.md](../old_docs/SPEC.md) ("the source"). Its Appendices A to D remain the detailed design for the parser, form maths, form fill and test vectors. Where the two differ, this file wins. The owner confirmed the rules added during import on 2026-12-30.
+Imported from [old_docs/SPEC.md](../old_docs/SPEC.md) ("the source"). Its Appendices A to C remain the detailed design for the parser, form maths and form fill. It is kept on the owner's machine only. Where the two differ, this file wins. The owner confirmed the rules added during import on 2026-12-30.
 
 ## Problem and users
 
@@ -11,7 +11,7 @@ Users: Irish-resident individuals holding shares directly, filing alone or with 
 ## Goals (measurable)
 
 - G1: From a Revolut P&L PDF or typed trades, produce the year's CGT figures and, for 2025, a filled CG1 ready to sign.
-- G2: All Appendix D vectors pass exactly.
+- G2: All vectors in [TEST_VECTORS.md](TEST_VECTORS.md) pass exactly.
 - G3: No trade, name, address or PPSN ever leaves the browser.
 
 ## Non-goals
@@ -60,7 +60,7 @@ Edge cases: a trade dated after the last rate in the file, or in a currency the 
 
 ### R7 Calculate the tax (must)
 Per person and household, as in Appendix B, for the chosen tax year. Losses, including those brought forward, are used before the €1,270 exemption. The rate depends on the disposal date: 33% up to 6 October 2026, 31% from 7 October 2026. This replaces the single 33% rate in the source.
-Accept: Appendix D figures for both persons and the household match exactly. Given gains of €10,000 on 2026-06-01 and €1,000 on 2026-11-01 and nothing else, when calculated, then tax is 33% × 8,730 + 31% × 1,000 = €3,190.90.
+Accept: The TEST_VECTORS.md figures for both persons and the household match exactly. Given gains of €10,000 on 2026-06-01 and €1,000 on 2026-11-01 and nothing else, when calculated, then tax is 33% × 8,730 + 31% × 1,000 = €3,190.90.
 Edge cases: losses and exemption are set against the earliest disposals' gains first, so 33% gains before 31% gains and January to November before December, and the screen says this is an assumption to confirm with Revenue; the user types prior-year losses; sales outside the chosen year are left out of it and counted on screen; tax years other than 2025 and 2026 are refused.
 
 ### R8 Payment dates, interest and surcharge (must)
@@ -79,7 +79,7 @@ Edge cases: also check acquisition dates visible in uploads; always say that an 
 
 ### R11 Fill the 2025 CG1 (must)
 For 2025, fill Revenue's blank form as an overlay, as in Appendix C, after previewing every page. Name, address, Eircode and PPSN are typed at this step. Line 28(h) is the household total of the R8 payments, rounded, and is not typed again.
-Accept: Given the test household with €708.20 of tax paid and a filing date on or before 2026-10-31, when exported, then the expected digits are found at the expected box centres, Section 1 shows 7917, and page 7 balance is 0. Given the same household filing on 2026-12-30, then 28(e) is 708, 28(f) is 35 and page 7 payable is 35. The preview shows Line 14 − Line 17 − Line 18 = Line 19.
+Accept: Given the TEST_VECTORS.md household with €708.20 of tax paid and a filing date on or before 2026-10-31, when exported, then the expected digits are found at the expected box centres, Section 1 shows 7917, and page 7 balance is 0. Given the same household filing on 2026-12-30, then 28(e) is 708, 28(f) is 35 and page 7 payable is 35. The preview shows Line 14 − Line 17 − Line 18 = Line 19.
 Corrections to Appendix C, from Revenue's 2025 form and helpsheet: 28(e) excludes surcharges, and the page 7 balance is (e) + (f) + (g) − (h); page 6 boxes (d) and (e) belong to the Expression of Doubt and stay blank.
 Edge cases: the Local Property Tax surcharge, 28(g), is not calculated, and the screen says so; a number wider than its boxes, or a character the font cannot print, stops the export with a message; the PPSN format and check letter are validated; Lines 17, 21 to 23 and 25(a) are written when not zero; signatures stay blank.
 
@@ -108,10 +108,10 @@ Accept: Given downloaded trades, when pasted back, then the result is identical.
 
 ## Constraints
 
-- Hosted on Railway in an EU region; private GitHub repository; HTTPS; protected `main` with CI (lint, type-check, tests, dependency audit).
+- Hosted on Railway in an EU region; public GitHub repository; HTTPS; protected `main` with CI (lint, type-check, tests, dependency audit).
 - TypeScript on Node 20 or later. The CGT engine is a separate package with no I/O, so later releases can reuse it.
 - `pdfjs-dist` and `pdf-lib`, served from the site, at versions with no known high-severity advisory. The source pins `pdfjs-dist@3.11.174`, which is affected by CVE-2024-4367 (a crafted PDF can run code; fixed in 4.2.67), so that pin is dropped. No CDN scripts.
-- Tests use synthetic data, except the amounts in Appendix D. No real statements, returns or PPSNs in the repository.
+- The repository is public. Tests use made-up data only: no real trade amounts, statements, returns or PPSNs.
 - Needs Revenue's blank 2025 CG1 and `cg1-2025-layout.json`. Both are in the owner's Downloads folder and must be copied into the project.
 
 ## Assumptions
