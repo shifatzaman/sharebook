@@ -11,3 +11,6 @@ old_docs/
 
 # Project-local Node 24
 .tools/
+
+# Playwright output
+test-results/

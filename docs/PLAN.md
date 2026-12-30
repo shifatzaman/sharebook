@@ -5,7 +5,7 @@ Status: todo, review, built (committed by `go`, not yet approved), done.
 
 | ID | Slice | Covers | Depends on | Status |
 |----|-------|--------|------------|--------|
-| S1 | Walking skeleton | Q1, Q2, Q5, Q6 | - | todo |
+| S1 | Walking skeleton | Q1, Q2, Q5, Q6 | - | built |
 | S2 | Staging on Railway | - | S1 | todo |
 | S3 | Sample CG1 export | R11 | S1 | todo |
 | S4 | Read a Revolut statement | R1 | S1 | todo |

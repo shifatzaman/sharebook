@@ -1,0 +1,9 @@
+.tools/
+old_docs/
+.claude/
+dist/
+package-lock.json
+test-results/
+# Planning documents keep their hand-written tables.
+docs/
+CLAUDE.md

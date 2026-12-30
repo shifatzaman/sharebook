@@ -1,0 +1,12 @@
+.git/
+.github/
+.claude/
+.tools/
+.env
+.DS_Store
+docs/
+old_docs/
+**/node_modules/
+**/dist/
+test-results/
+**/*.pdf

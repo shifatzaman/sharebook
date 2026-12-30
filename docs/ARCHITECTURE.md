@@ -27,7 +27,7 @@ flowchart LR
 | `web/src/results/` | Tax figures, explanations, warnings, payments | engine |
 | `web/src/cg1/` | Turn form lines into overlay instructions (pure), draw them with pdf-lib, preview with pdf.js | engine |
 | `server/` | Serve `web/dist` with security headers; `/healthz` | nothing in `web` |
-| `scripts/` | Refresh the ECB rates file | nothing |
+| `scripts/` | Compress the built site; refresh the ECB rates file | nothing |
 
 npm workspaces: `engine`, `web`, `server`. One container is deployed.
 
