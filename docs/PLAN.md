@@ -37,7 +37,7 @@ Out of scope: deployment, PDF work.
 
 ### S2 Staging on Railway
 Outcome: the skeleton opens at a private staging address in an EU region.
-Scope: Railway configuration, `docs/STAGING.md`. The GitHub repository exists and is public. The owner creates the Railway project, enters credentials and deploys.
+Scope: hosting set-up. The steps are kept on the owner's machine, not in git. The GitHub repository exists and is public. The owner creates the Railway project, enters credentials and deploys.
 Tests: `/healthz`, headers and HTTPS redirect at the staging address.
 Done when: those checks pass against staging.
 Out of scope: production, custom domain.
@@ -177,7 +177,7 @@ Out of scope: production deployment.
 
 ### S22 Go live
 Outcome: the public can use ShareBook at its own address.
-Scope: `docs/DEPLOY.md` with production service, domain, checks, rollback, and a monthly ECB rates refresh by the owner. The owner deploys.
+Scope: release steps, kept on the owner's machine and not in git, with production service, domain, checks, rollback, and a monthly ECB rates refresh by the owner. The owner deploys.
 Tests: `/healthz`, headers, HTTPS and one sample export on production; a rollback tried on staging.
 Done when: the owner confirms those checks.
 Out of scope: release 2.
