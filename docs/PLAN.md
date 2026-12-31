@@ -7,7 +7,7 @@ Status: todo, review, built (committed by `go`, not yet approved), done.
 |----|-------|--------|------------|--------|
 | S1 | Walking skeleton | Q1, Q2, Q5, Q6 | - | done |
 | S2 | Staging on Railway | - | S1 | done |
-| S3 | Sample CG1 export | R11 | S1 | built |
+| S3 | Sample CG1 export | R11 | S1 | done |
 | S4 | Read a Revolut statement | R1 | S1 | todo |
 | S5 | 2025 tax for one person | R7, R13 | S4 | todo |
 | S6 | Spouse and prior losses | R7 | S5 | todo |
