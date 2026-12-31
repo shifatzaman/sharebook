@@ -1,6 +1,7 @@
 import { parseEuros } from '@sharebook/engine';
 import { useState } from 'react';
 import { AmountField } from './AmountField.tsx';
+import { SampleForm } from './cg1/SampleForm.tsx';
 import { GainResult } from './GainResult.tsx';
 
 export function HomePage() {
@@ -14,6 +15,7 @@ export function HomePage() {
       <AmountField label="Sale amount in euro" text={saleText} onChange={setSaleText} />
       <AmountField label="Cost in euro" text={costText} onChange={setCostText} />
       <GainResult sale={parseEuros(saleText)} cost={parseEuros(costText)} />
+      <SampleForm />
     </main>
   );
 }

@@ -7,7 +7,7 @@ Status: todo, review, built (committed by `go`, not yet approved), done.
 |----|-------|--------|------------|--------|
 | S1 | Walking skeleton | Q1, Q2, Q5, Q6 | - | done |
 | S2 | Staging on Railway | - | S1 | done |
-| S3 | Sample CG1 export | R11 | S1 | todo |
+| S3 | Sample CG1 export | R11 | S1 | built |
 | S4 | Read a Revolut statement | R1 | S1 | todo |
 | S5 | 2025 tax for one person | R7, R13 | S4 | todo |
 | S6 | Spouse and prior losses | R7 | S5 | todo |
@@ -79,8 +79,8 @@ Out of scope: Local Property Tax surcharge.
 
 ### S8 Export your own CG1
 Outcome: enter name, address, Eircode and PPSN, then download the form with your figures.
-Scope: details form, PPSN check, link results to `planOverlay`.
-Tests: TEST_VECTORS.md household; valid and invalid PPSN; details never appear in a request, URL, storage or error message; export still works when the server stops after the calculator has opened; a failed load can be retried.
+Scope: details form, PPSN check, link results to `planOverlay`, blank spouse column for one person.
+Tests: TEST_VECTORS.md household; one person; valid and invalid PPSN; a name or address line wider than its box (the fourth main residence line is narrower, because the Eircode shares its row); the screen says that the Local Property Tax surcharge, 28(g), is not calculated; details never appear in a request, URL, storage or error message; export still works when the server stops after the calculator has opened; a failed load can be retried.
 Done when: `npm run check` passes.
 Out of scope: preview.
 

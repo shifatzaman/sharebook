@@ -10,3 +10,4 @@ old_docs/
 **/dist/
 test-results/
 **/*.pdf
+!web/public/cg1/2025/form.pdf

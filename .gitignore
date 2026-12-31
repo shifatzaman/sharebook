@@ -6,8 +6,9 @@ dist/
 # Original spec: kept locally only
 old_docs/
 
-# Never commit real statements or returns. Allow the blank form explicitly when it is added.
+# Never commit real statements or returns. The only PDF allowed is Revenue's blank form.
 *.pdf
+!/web/public/cg1/2025/form.pdf
 
 # Project-local Node 24
 .tools/

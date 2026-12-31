@@ -46,8 +46,10 @@ matchTrades(trades: Trade[]): Result<Disposal[], TradeProblem[]>
 calculateYear(input: { year: 2025 | 2026; disposals: Disposal[]; priorLosses: PerPerson<Cents> }): HouseholdYear
 calculateCharges(input: { year: HouseholdYear; payments: PerPerson<Payment[]>; filingDate: IsoDate; today: IsoDate }): Charges
 parseRevolut(pages: TextLine[][]): ParsedStatement
-planOverlay(year: HouseholdYear, charges: Charges, details: FilerDetails): Result<DrawInstruction[], ExportProblem[]>
+planOverlay(layout: FormLayout, lines: FormLines, details: FilerDetails): Result<DrawInstruction[], ExportProblem[]>
 ```
+
+`FormLines` holds the whole-euro lines of the CG1. S8 fills it from `HouseholdYear` and `Charges`; `planOverlay` works out only the page 7 balance.
 
 Expected problems (bad row, sale without shares, text the font lacks) are returned as values, so the screen can show them next to the input. Exceptions are for bugs only, and a top-level error screen catches them without showing user data.
 
