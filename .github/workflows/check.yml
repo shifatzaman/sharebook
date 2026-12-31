@@ -23,8 +23,9 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check
       - run: npm run e2e -- --project=firefox --project=webkit
-      - name: Container answers /healthz
+      - name: Container answers /healthz and holds the blank form
         run: |
           docker build --tag sharebook .
           docker run --detach --publish 3000:3000 sharebook
           curl --fail --retry 10 --retry-delay 1 --retry-all-errors http://localhost:3000/healthz
+          curl --fail --output /dev/null http://localhost:3000/cg1/2025/form.pdf

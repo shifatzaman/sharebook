@@ -8,6 +8,7 @@
     "*.config.ts",
     "web/vite.config.ts",
     "web/e2e",
+    "web/test",
     "scripts",
     "engine/src/**/*.test.ts",
     "web/src/**/*.test.ts",

@@ -6,8 +6,8 @@ Status: todo, review, built (committed by `go`, not yet approved), done.
 | ID | Slice | Covers | Depends on | Status |
 |----|-------|--------|------------|--------|
 | S1 | Walking skeleton | Q1, Q2, Q5, Q6 | - | done |
-| S2 | Staging on Railway | - | S1 | todo |
-| S3 | Sample CG1 export | R11 | S1 | todo |
+| S2 | Staging on Railway | - | S1 | done |
+| S3 | Sample CG1 export | R11 | S1 | done |
 | S4 | Read a Revolut statement | R1 | S1 | todo |
 | S5 | 2025 tax for one person | R7, R13 | S4 | todo |
 | S6 | Spouse and prior losses | R7 | S5 | todo |
@@ -24,8 +24,9 @@ Status: todo, review, built (committed by `go`, not yet approved), done.
 | S17 | Paste a table | R3 | S12, S16 | todo |
 | S18 | Download typed trades | R14 | S17 | todo |
 | S19 | 2026 figures | R7, R12 | S7, S11 | todo |
+| S23 | 2026 CG1 export | R11, R12 | S9, S19 | todo |
 | S20 | Public pages | R13 | S5 | todo |
-| S21 | Launch checks | Q0, Q1, Q2, Q4, Q5, Q6 | S1 to S20 | todo |
+| S21 | Launch checks | Q0, Q1, Q2, Q4, Q5, Q6 | S1 to S20, S23 | todo |
 | S22 | Go live | - | S21 | todo |
 
 ### S1 Walking skeleton
@@ -37,7 +38,7 @@ Out of scope: deployment, PDF work.
 
 ### S2 Staging on Railway
 Outcome: the skeleton opens at a private staging address in an EU region.
-Scope: Railway configuration, `docs/STAGING.md`. The GitHub repository exists and is public. The owner creates the Railway project, enters credentials and deploys.
+Scope: hosting set-up. The steps are kept on the owner's machine, not in git. The GitHub repository exists and is public. The owner creates the Railway project, enters credentials and deploys.
 Tests: `/healthz`, headers and HTTPS redirect at the staging address.
 Done when: those checks pass against staging.
 Out of scope: production, custom domain.
@@ -79,8 +80,8 @@ Out of scope: Local Property Tax surcharge.
 
 ### S8 Export your own CG1
 Outcome: enter name, address, Eircode and PPSN, then download the form with your figures.
-Scope: details form, PPSN check, link results to `planOverlay`.
-Tests: TEST_VECTORS.md household; valid and invalid PPSN; details never appear in a request, URL, storage or error message; export still works when the server stops after the calculator has opened; a failed load can be retried.
+Scope: details form, PPSN check, link results to `planOverlay`, blank spouse column for one person.
+Tests: TEST_VECTORS.md household; one person; valid and invalid PPSN; a name or address line wider than its box (the fourth main residence line is narrower, because the Eircode shares its row); the screen says that the Local Property Tax surcharge, 28(g), is not calculated; details never appear in a request, URL, storage or error message; export still works when the server stops after the calculator has opened; a failed load can be retried.
 Done when: `npm run check` passes.
 Out of scope: preview.
 
@@ -157,9 +158,16 @@ Out of scope: saving in the browser.
 ### S19 2026 figures
 Outcome: choose 2026 and see tax at both rates, with no form export.
 Scope: 2026 bands, year switch.
-Tests: €3,190.90 example; 6 and 7 October; losses across bands; December; export unavailable; other years refused.
+Tests: €3,190.90 example; 6 and 7 October; losses across bands; December; export unavailable until S23; other years refused.
 Done when: `npm run check` passes.
-Out of scope: 2026 form.
+Out of scope: 2026 form (S23).
+
+### S23 2026 CG1 export
+Outcome: choose 2026 and download the 2026 form filled with your figures.
+Scope: blank 2026 form (published by Revenue on 2026-12-10, SHA-1 6f34d6e539f9fade2b87d95293f10a598161b5c5; the owner has a copy) and its layout under `web/public/cg1/2026/`; lines 24(a), 24(b) and 25(a) for 2026.
+Tests: digits in their boxes on the 2026 form; sales on 6 October go to 24(a) at 33%, on 7 October to 24(b) at 31%, in December to 25(a) at 31%; neither year's figures can fill the other year's form.
+Done when: `npm run check` passes and the owner has looked at a 2026 sample.
+Out of scope: development land and the other special reliefs.
 
 ### S20 Public pages
 Outcome: home, privacy notice, terms and limits are in place.
@@ -177,7 +185,7 @@ Out of scope: production deployment.
 
 ### S22 Go live
 Outcome: the public can use ShareBook at its own address.
-Scope: `docs/DEPLOY.md` with production service, domain, checks, rollback, and a monthly ECB rates refresh by the owner. The owner deploys.
+Scope: release steps, kept on the owner's machine and not in git, with production service, domain, checks, rollback, and a monthly ECB rates refresh by the owner. The owner deploys.
 Tests: `/healthz`, headers, HTTPS and one sample export on production; a rollback tried on staging.
 Done when: the owner confirms those checks.
 Out of scope: release 2.
