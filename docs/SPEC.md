@@ -77,15 +77,15 @@ When a sale at a loss is followed by an acquisition of the same security within 
 Accept: Given a sale at a €1,000 loss on 2026-03-14 and a purchase of the same number on 2026-04-01, then the warning names the security, both dates and the loss, and says the tax shown may be too low.
 Edge cases: also check acquisition dates visible in uploads; always say that an upload cannot reveal every repurchase.
 
-### R11 Fill the 2025 CG1 (must)
-For 2025, fill Revenue's blank form as an overlay, as in Appendix C, after previewing every page. Name, address, Eircode and PPSN are typed at this step. Line 28(h) is the household total of the R8 payments, rounded, and is not typed again.
+### R11 Fill the CG1 for 2025 and 2026 (must)
+Fill Revenue's blank form for the chosen year as an overlay, as in Appendix C, after previewing every page. Name, address, Eircode and PPSN are typed at this step. Line 28(h) is the household total of the R8 payments, rounded, and is not typed again.
 Accept: Given the TEST_VECTORS.md household with €708.20 of tax paid and a filing date on or before 2026-10-31, when exported, then the expected digits are found at the expected box centres, Section 1 shows 7917, and page 7 balance is 0. Given the same household filing on 2026-12-30, then 28(e) is 708, 28(f) is 35 and page 7 payable is 35. The preview shows Line 14 − Line 17 − Line 18 = Line 19.
 Corrections to Appendix C, from Revenue's 2025 form and helpsheet: 28(e) excludes surcharges, and the page 7 balance is (e) + (f) + (g) − (h); page 6 boxes (d) and (e) belong to the Expression of Doubt and stay blank.
 Edge cases: the Local Property Tax surcharge, 28(g), is not calculated, and the screen says so; a number wider than its boxes, or a character the font cannot print, stops the export with a message; the PPSN format and check letter are validated; Lines 17, 21 to 23 and 25(a) are written when not zero; signatures stay blank.
 
-### R12 Show 2026 without a form (must)
-For 2026, show all figures and dates, and say the form will follow once Revenue publishes it and it has been mapped.
-Accept: Given tax year 2026, then no CG1 export is offered and the 2025 form cannot be filled with 2026 figures.
+### R12 Use the 2026 form's own lines (must)
+Revenue published the 2026 form on 2026-12-10. Net gains go to line 24(a) at 33% for disposals up to 6 October 2026, line 24(b) at 31% for 7 October to 30 November, and line 25(a) at 31% for December.
+Accept: Given 2026 sales in all three periods, when exported, then each net gain is on its own line of the 2026 form. Figures for one year can never fill the other year's form. Until the 2026 export is built, 2026 shows figures and dates only.
 
 ### R13 Notices and public pages (must)
 Home, calculator, privacy notice and terms. State the limits in section 16 of the source, that this is not tax or investment advice, and that the calculations have not been checked by an accountant.
@@ -123,7 +123,7 @@ Accept: Given downloaded trades, when pasted back, then the result is identical.
 
 ## Open questions
 
-- O1: How will Revenue's 2026 form split losses and the exemption between the 33% and 31% periods? R7 states the working assumption.
+- O1: How should losses and the exemption be shared between the 33% and 31% periods of 2026? The 2026 form gives each rate its own line but does not say. R7 states the working assumption.
 - O2: Domain name, and contact address for the privacy notice and terms. Needed before launch, not before building.
 
 ## Later releases
@@ -135,7 +135,7 @@ Scope and design stay in the source. They get requirement IDs here when they sta
 
 ## References
 
-- [Revenue: Form CG1 2025](https://www.revenue.ie/en/gains-gifts-and-inheritance/documents/formcg1.pdf) and its helpsheet
+- [Revenue: Form CG1](https://www.revenue.ie/en/gains-gifts-and-inheritance/documents/formcg1.pdf) and its helpsheet (the link serves the latest year, 2026 since December 2026)
 - [Revenue: selling or disposing of shares](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/selling-or-disposing-of-shares.aspx)
 - [Revenue: how to calculate CGT](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx) (rate change)
 - [Revenue: pay and file CGT](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)

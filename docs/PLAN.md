@@ -24,8 +24,9 @@ Status: todo, review, built (committed by `go`, not yet approved), done.
 | S17 | Paste a table | R3 | S12, S16 | todo |
 | S18 | Download typed trades | R14 | S17 | todo |
 | S19 | 2026 figures | R7, R12 | S7, S11 | todo |
+| S23 | 2026 CG1 export | R11, R12 | S9, S19 | todo |
 | S20 | Public pages | R13 | S5 | todo |
-| S21 | Launch checks | Q0, Q1, Q2, Q4, Q5, Q6 | S1 to S20 | todo |
+| S21 | Launch checks | Q0, Q1, Q2, Q4, Q5, Q6 | S1 to S20, S23 | todo |
 | S22 | Go live | - | S21 | todo |
 
 ### S1 Walking skeleton
@@ -157,9 +158,16 @@ Out of scope: saving in the browser.
 ### S19 2026 figures
 Outcome: choose 2026 and see tax at both rates, with no form export.
 Scope: 2026 bands, year switch.
-Tests: €3,190.90 example; 6 and 7 October; losses across bands; December; export unavailable; other years refused.
+Tests: €3,190.90 example; 6 and 7 October; losses across bands; December; export unavailable until S23; other years refused.
 Done when: `npm run check` passes.
-Out of scope: 2026 form.
+Out of scope: 2026 form (S23).
+
+### S23 2026 CG1 export
+Outcome: choose 2026 and download the 2026 form filled with your figures.
+Scope: blank 2026 form (published by Revenue on 2026-12-10, SHA-1 6f34d6e539f9fade2b87d95293f10a598161b5c5; the owner has a copy) and its layout under `web/public/cg1/2026/`; lines 24(a), 24(b) and 25(a) for 2026.
+Tests: digits in their boxes on the 2026 form; sales on 6 October go to 24(a) at 33%, on 7 October to 24(b) at 31%, in December to 25(a) at 31%; neither year's figures can fill the other year's form.
+Done when: `npm run check` passes and the owner has looked at a 2026 sample.
+Out of scope: development land and the other special reliefs.
 
 ### S20 Public pages
 Outcome: home, privacy notice, terms and limits are in place.
